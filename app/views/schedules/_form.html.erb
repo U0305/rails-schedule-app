@@ -1,0 +1,37 @@
+<%= form_with(model: schedule) do |form| %>
+  <% if schedule.errors.any? %>
+    <div id="error_explanation">
+      <p>入力内容に誤りがあります。</p>
+      <!-- 項目ごとの詳細エラーはチャレンジ要件なので省略 -->
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, "タイトル" %><br>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :start_date, "開始日" %><br>
+    <%= form.date_field :start_date %>
+  </div>
+
+  <div>
+    <%= form.label :end_date, "終了日" %><br>
+    <%= form.date_field :end_date %>
+  </div>
+
+  <div>
+    <%= form.label :all_day, "終日" %><br>
+    <%= form.check_box :all_day %>
+  </div>
+
+  <div>
+    <%= form.label :memo, "スケジュールメモ" %><br>
+    <%= form.text_area :memo, rows: 5 %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
